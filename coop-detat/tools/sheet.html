@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><body style="margin:0"><canvas id=c width=1920 height=1080></canvas><script src="../js/art.js"></script><script>
+const c=document.getElementById('c').getContext('2d'),T=+(new URLSearchParams(location.search).get('t')||1);c.lineCap=c.lineJoin='round';
+c.fillStyle='#69b79b';c.fillRect(0,0,1920,1080);const h=['quill','pocket','mortimer','aria','gulp'];
+const D={t:T,atk:-1,power:-1,hp:1,hurt:9,id:1};
+h.forEach((k,i)=>{const go=(x,y,s,p)=>{c.save();c.translate(x,y);c.scale(s,s);Art.HERO[k](c,{...D,...p});c.restore()};
+ go(190+i*370,330,2.2,{});go(80+i*370,540,1,{atk:.18});go(190+i*370,540,1,{hp:.5,power:.3,atk:-1});go(300+i*370,540,1,{hp:.2,cheer:1});});
+const f=['grunt','can','dash','cork','drum'];const E={t:T,walk:1,moving:true,hp:1,armor:1,mood:'angry',id:1,slam:-1};
+f.forEach((k,i)=>{const go=(x,y,s,p)=>{c.save();c.translate(x,y);c.scale(s,s);Art.FOE[k](c,{...E,...p});c.restore()};
+ go(130+i*285,830,1.7,{});go(60+i*285,1040,1,{hp:.5,armor:.5,mood:'chew',moving:false});go(145+i*285,1040,1,{hp:.2,armor:.2,mood:'fear',moving:false});go(230+i*285,1040,1,{hp:.2,armor:0,mood:'laugh',moving:false});});
+const go=(x,y,s,p)=>{c.save();c.translate(x,y);c.scale(s,s);Art.FOE.boss(c,{...E,...p});c.restore()};go(1600,860,1.3,{});go(1560,1070,.7,{hp:.5,slam:.9,moving:false});go(1780,1070,.7,{hp:.2,mood:'fear',moving:false});
+['gem','egg','nest','slice','bomb','whistle','q.quillH','q.quill'].forEach((n,i)=>Art.put(c,n,1840,60+i*85));
+</script>
