@@ -6,10 +6,11 @@ body {
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.75rem;
   line-height: 1.5;
 }
 
-h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h1 { margin: 0; font-size: 4rem; line-height: 1.1; }
 p { margin: .25rem 0 1.5rem; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { display: inline-block; padding: .25rem 0; color: #000; }
